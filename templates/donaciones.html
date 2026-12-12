@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2>Publicar Nueva Donación</h2>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.producto.label(class="form-label") }}
+        {{ form.producto(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.cantidad_kg.label(class="form-label") }}
+        {{ form.cantidad_kg(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.fecha_vencimiento.label(class="form-label") }}
+        {{ form.fecha_vencimiento(class="form-control") }}
+      </div>
+      {{ form.submit(class="btn btn-success") }}
+    </form>
+  </div>
+</div>
+{% endblock %}

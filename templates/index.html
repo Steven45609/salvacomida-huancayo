@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Donaciones disponibles</h2>
+{% if current_user.is_authenticated and current_user.rol == 'comercio' %}
+  <a class="btn btn-success mb-3" href="{{ url_for('main.nueva_donacion') }}">+ Nueva donación</a>
+{% endif %}
+<div class="row">
+  {% for d in donaciones %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ d.producto }}</h5>
+        <p class="card-text">{{ d.cantidad_kg }} kg — vence {{ d.fecha_vencimiento }}</p>
+        <p class="text-muted small">Comercio: {{ d.comercio.nombre }}</p>
+        {% if current_user.is_authenticated and current_user.rol == 'beneficiario' %}
+          <form method="post" action="{{ url_for('main.solicitar', id=d.id) }}">
+            <button class="btn btn-primary btn-sm">Solicitar</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>No hay donaciones disponibles.</p>
+  {% endfor %}
+</div>
+{% endblock %}
