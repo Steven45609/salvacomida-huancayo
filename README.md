@@ -15,4 +15,4 @@ Aplicación web desarrollada para conectar comercios con alimentos próximos a v
 5. Ejecutar: `python app.py`
 
 ## Autor
-[Tu Nombre Completo]
+ESTEBAN DE ELIYYAH DELGADO ROSPIGLIOSI
